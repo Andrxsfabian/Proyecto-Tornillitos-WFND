@@ -1,7 +1,6 @@
-# 📋 Plantilla Guía
-
-### Servicio Nacional de Aprendizaje (SENA) | Regional Boyacá – Centro Minero
-
+# 📋 Especificación y Diagramación de Casos de Uso UML
+### Sistema de Gestión Comercial Tornillería La Playa (SGC-TLP)
+**Servicio Nacional de Aprendizaje (SENA) | Regional Boyacá – Centro Minero**  
 **Programa de Formación:** Tecnólogo en Análisis y Desarrollo de Software (ADSO)  
 **Competencia:** `220501093` - Evaluar requisitos de la solución de software de acuerdo con metodologías de análisis y estándares.  
 **Resultado de Aprendizaje (RAP):** `RAP 02` - Modelar las funciones del software de acuerdo con el informe de requisitos técnicos.
@@ -10,9 +9,22 @@
 
 ## 📌 1. Propósito del Repositorio
 
-Este repositorio contiene la **plantilla estándar institucional**, ejemplos prácticos orientadores y lineamientos metodológicos para que los aprendices de proyectos formativos documenten y modelen rigurosamente las funcionalidades de sus sistemas de información mediante el Lenguaje Unificado de Modelado (**UML**).
+Este repositorio contiene la documentación y el modelado UML del **Sistema de Gestión Comercial Tornillería La Playa (SGC-TLP)**, un sistema de información para la ferretería *Tornillería La Playa*, ubicada en el sector "La Playa" de Sogamoso, Boyacá.
 
-El objetivo es articular los **Requisitos Funcionales (RF)** levantados en las fases iniciales del ciclo de vida del software con especificaciones formales y diagramas de interacción entre actores y el sistema.
+La tornillería gestionaba manualmente sus compras y ventas, lo que generaba inconsistencias en el libro contable, productos de baja rotación olvidados y mercancía que no se pedía a tiempo. El sistema centraliza en una sola plataforma el **control de inventario, ventas, compras y clientes**.
+
+El objetivo de este repositorio es articular los **Requisitos Funcionales (RF)** definidos en la Especificación de Requisitos de Software (ERS, basada en IEEE 830) con especificaciones formales y diagramas de interacción entre actores y sistema mediante el Lenguaje Unificado de Modelado (**UML**).
+
+### Alcance de la primera versión
+- Registro, consulta y actualización de productos.
+- Control de inventario en tiempo real.
+- Registro y seguimiento de entradas y salidas de mercancía.
+- Gestión de ventas y generación de comprobantes.
+- Registro y administración de clientes.
+- Reportes básicos de inventario y ventas.
+- Gestión de usuarios, roles y permisos de acceso.
+
+**Fuera de alcance (versiones futuras):** comercio electrónico, aplicación móvil para clientes e integración con plataformas externas de pago.
 
 ---
 
@@ -20,100 +32,191 @@ El objetivo es articular los **Requisitos Funcionales (RF)** levantados en las f
 
 ```bash
 ├── docs/
-│   ├── Formato_Plantilla_Casos_de_Uso_UML_SENA.pdf   # Formato guía oficial en blanco con ejemplos
-│   ├── Ejemplo_Caso_de_Uso_SIGEPE_SENA.pdf           # Ejemplo práctico completo aplicado a proyecto
-│   └── diagramas/                                    # Imágenes y exportables de diagramas UML (.png, .svg)
+│   ├── ERS_Tornillitos_IEEE830.pdf                  # Especificación de Requisitos de Software (Revisión 1)
+│   └── diagramas/                                   # Diagramas UML exportados (.png, .svg)
+│       ├── casos_de_uso/                            # Un diagrama por módulo
+│       ├── actividades/                             # Diagramas de estados/actividades (sección 4.2)
+│       └── clases/                                  # Diagrama de clases (sección 4.3)
+├── casos_de_uso/
+│   ├── MOD-00_usuarios/
+│   ├── MOD-01_categorias/
+│   ├── MOD-02_proveedores/
+│   ├── MOD-03_productos/
+│   ├── MOD-04_compras/
+│   ├── MOD-05_unidades_medida/
+│   ├── MOD-06_inventario/
+│   ├── MOD-07_ofertas_promociones/
+│   ├── MOD-08_ventas/
+│   └── MOD-09_metodos_pago/
 ├── templates/
-│   ├── plantilla_caso_de_uso.md                     # Plantilla editable en Markdown
-│   └── plantilla_caso_de_uso.docx                   # Plantilla editable para procesadores de texto
-└── README.md                                         # Guía metodológica e instructivo de uso
+│   └── plantilla_caso_de_uso.md                     # Plantilla editable en Markdown
+└── README.md                                        # Guía metodológica e instructivo de uso
 ```
+
+> La estructura es una propuesta de organización: ajústela a las carpetas reales de su repositorio.
 
 ---
 
-## 🚀 3. Instrucciones Paso a Paso para Aprendices
+## 👥 3. Actores del Sistema
 
-Para diligenciar correctamente la documentación de cada caso de uso en su proyecto formativo, siga este flujo de trabajo:
+| Actor | Descripción | Módulos principales |
+| :--- | :--- | :--- |
+| **Administrador** | Dueño o administrador de la tornillería (Carolina Laverde). Accede a todas las funciones: usuarios, catálogos, compras, inventario, reportes y precios. | Todos |
+| **Vendedor / Encargado de ventas** | Personal que registra ventas, procesa pagos y consulta productos. | Ventas, Métodos de pago |
+| **Encargado de inventario** | Personal que consulta y controla el stock. | Inventario |
+
+**Reglas de modelado de actores:**
+- A la izquierda: actor primario (inicia la interacción).
+- A la derecha: actores secundarios o de apoyo (servicio de respaldo en la nube, servicio de correo, etc.).
+- Un "botón" o un "formulario" **no** es un actor.
+
+---
+
+## 🧩 4. Módulos, Requisitos y Casos de Uso
+
+Cada caso de uso debe estar vinculado al menos a un RF de la ERS (trazabilidad).
+
+| Módulo | Prefijo RF | Requisitos Funcionales | Casos de uso modelados |
+| :--- | :--- | :--- | :--- |
+| **MOD-00 Usuarios** | `RF-US` | RF-US-01 a RF-US-04 | Crear usuario, Ingresar usuarios, Administrar usuarios, Controlar acceso y permisos |
+| **MOD-01 Categorías** | `RF-CAT` | RF-CAT-01 a RF-CAT-03 | Crear categorías, Administrar categorías, Consultar categorías |
+| **MOD-02 Proveedores** | `PD-RF` | PD-RF-01 a PD-RF-05 | Registrar proveedor, Actualizar proveedor, Eliminar proveedor, Consultar proveedores, Ver historial de compras |
+| **MOD-03 Productos** | `RF-PR` | RF-PR-01 a RF-PR-06 | Crear producto, Administrar producto, Consultar producto |
+| **MOD-04 Compras** | `COM` | COM-01 a COM-06 | Registrar compras, Gestionar pedidos, Consultar historial, Sugerir compra, Informar compras |
+| **MOD-05 Unidades de medida** | `RF-UM` | RF-UM-01 a RF-UM-04 | Crear sistemas de medida, Asignar unidad a producto, Consultar listado de medidas, Desactivar unidades de medida |
+| **MOD-06 Inventario** | `RF-INV` | RF-INV-01 a RF-INV-06 | Clasificar mercancía, Realizar consulta de inventario, Controlar cambios, Controlar devoluciones, Generar informes de inventario, Identificar stock alto / baja rotación |
+| **MOD-07 Ofertas y promociones** | `OF-RF` | OF-RF-01 a OF-RF-06 | Gestión de promociones de proveedores |
+| **MOD-08 Ventas** | `VENT-RF` | VENT-RF-01 a VENT-RF-07 | Configurar venta, Registrar ventas, Procesar pago, Generar reportes, Promocionar productos |
+| **MOD-09 Métodos de pago** | `MP-RF` | MP-RF-01 a MP-RF-05 | Registrar método de pago, Actualizar método de pago, Validar método de pago, Deshabilitar método de pago |
+
+---
+
+## 🚀 5. Instrucciones Paso a Paso para el Equipo
 
 ```
 [1. Identificar RF] ➔ [2. Modelar Diagrama UML] ➔ [3. Exportar Imagen/SVG] ➔ [4. Diligenciar Especificación] ➔ [5. Control de Versiones]
 ```
 
 ### Paso 1: Identificación y Alcance
-
-- Revise la matriz de requisitos de su proyecto formativo.
-- Tome un Requisito Funcional (ej. `RF01`, `RF02`, etc.) y delimite el objetivo exacto que persigue el usuario al interactuar con el sistema.
+* Revise la matriz de requisitos funcionales de la ERS (sección 3.1).
+* Tome un RF (ej. `PD-RF-01`) y delimite el objetivo que persigue el usuario al interactuar con el sistema.
 
 ### Paso 2: Construcción del Diagrama UML
+* Herramientas CASE recomendadas: [Draw.io](https://app.diagrams.net/), [StarUML](https://staruml.io/), [PlantUML](https://plantuml.com/), Astah / Enterprise Architect.
+* **Reglas de modelado:**
+  * **Límite del sistema (*boundary*):** debe encerrar todos los casos de uso del módulo (ej. `GESTIONAR PROVEEDORES`).
+  * **Relación `<<include>>`:** funcionalidad obligatoria que se ejecuta siempre como parte del caso base (flecha discontinua que apunta al caso incluido). Ej.: *Registrar proveedor* incluye *Ingresar datos*.
+  * **Relación `<<extend>>`:** flujo opcional, condicional o excepción (flecha discontinua que apunta al caso base). Ej.: *Autenticar información* se extiende con *Restablecer contraseña*.
 
-- Utilice una herramienta CASE recomendada:
-  - [Draw.io](https://app.diagrams.net/)
-  - [StarUML](https://staruml.io/)
-  - [PlantUML](https://plantuml.com/)
-  - Astah / Enterprise Architect
-- **Reglas de Modelado UML:**
-  - **Límite del Sistema (_Boundary_):** Debe encerrar todos los casos de uso del módulo.
-  - **Actores (_Stickman_):**
-    - A la izquierda: Actor primario (inicia la interacción).
-    - A la derecha: Actores secundarios o de apoyo (bases de datos, servicios OAuth, pasarelas de pago, APIs externas).
-  - **Relación `<<include>>`:** Se usa para funcionalidades obligatorias que se ejecutan siempre como parte del caso de uso base (flecha discontinua que apunta al caso incluido).
-  - **Relación `<<extend>>`:** Se usa para flujos opcionales, extensiones condicionales o excepciones (flecha discontinua que apunta al caso de uso base).
+### Paso 3: Exportar el diagrama
+* Exporte a `.png` o `.svg` y guárdelo en `docs/diagramas/casos_de_uso/`.
 
-### Paso 3: Diligenciamiento de la Ficha Técnica
+### Paso 4: Diligenciamiento de la Ficha Técnica
+* Complete la plantilla de la sección 6 con información concisa, técnica y verificable. Evite ambigüedades.
 
-Reemplace los campos resaltados de la plantilla con información concisa, técnica y verificable. Evite ambigüedades.
+### Paso 5: Control de versiones
+* Use un commit por caso de uso, con mensaje del tipo `docs(MOD-02): agrega CU Registrar proveedor`.
 
 ---
 
-## 📝 4. Plantilla de Especificación (Estructura Estándar)
-
-A continuación se presenta la tabla en formato Markdown lista para ser copiada y completada por cada funcionalidad:
+## 📝 6. Plantilla de Especificación (Estructura Estándar)
 
 ```markdown
-| Campo                               | Detalle / Especificación                                                                                                                                                                                                                                                                                                              |
-| :---------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Código**                          | `CU0# - Nombre_del_caso_de_uso`                                                                                                                                                                                                                                                                                                       |
-| **Versión**                         | 1.0 (Borrador / Revisión / Aprobado)                                                                                                                                                                                                                                                                                                  |
-| **Fecha de Creación**               | DD/MM/AAAA                                                                                                                                                                                                                                                                                                                            |
-| **Autor(es)**                       | Nombres y apellidos de los aprendices responsables                                                                                                                                                                                                                                                                                    |
-| **Requisito(s) Asociado(s)**        | `RF0#` - Código y descripción del requisito funcional según el informe técnico                                                                                                                                                                                                                                                        |
-| **Descripción**                     | Resumen conciso del objetivo y resultado del caso de uso.                                                                                                                                                                                                                                                                             |
-| **Actor(es)**                       | **Principal:** Actor que ejecuta la acción.<br>**Secundario(s):** Sistemas, APIs o BD de apoyo.                                                                                                                                                                                                                                       |
-| **Precondiciones**                  | Requisitos y estados previos necesarios antes de ejecutar el flujo (ej. sesión activa, registros previos).                                                                                                                                                                                                                            |
-| **Flujo Normal (Principal)**        | **Acción del Actor:**<br>1. El actor selecciona la opción...<br>2. El actor ingresa los datos...<br>3. El actor confirma la operación...<br><br>**Acción del Sistema:**<br>1. El sistema despliega el formulario...<br>2. El sistema valida los datos en tiempo real...<br>3. El sistema almacena la información y confirma el éxito. |
-| **Flujo Alternativo / Excepciones** | **2a. Datos incompletos o inválidos:**<br>- Sistema alerta los campos faltantes y no procesa el envío.<br>**3a. Duplicidad de clave única:**<br>- Sistema notifica la existencia del registro y cancela la duplicación.                                                                                                               |
-| **Postcondiciones**                 | Estado en el que queda la base de datos y la interfaz tras la finalización exitosa.                                                                                                                                                                                                                                                   |
-| **Prioridad**                       | Alta / Media / Baja                                                                                                                                                                                                                                                                                                                   |
-| **Reglas de Negocio (RN)**          | Validaciones normativas o de lógica de dominio asociadas (ej. longitudes de clave, roles admitidos).                                                                                                                                                                                                                                  |
-| **Observaciones**                   | Dependencias técnicas, consideraciones de red o servicios de terceros.                                                                                                                                                                                                                                                                |
+| Campo | Detalle / Especificación |
+| :--- | :--- |
+| **Nombre del caso de uso** | Verbo en infinitivo + objeto (ej. Registrar proveedor) |
+| **Código** | `CU0# - Nombre_del_caso_de_uso` |
+| **Versión** | 1.0 (Borrador / Revisión / Aprobado) |
+| **Fecha de Creación** | DD/MM/AAAA |
+| **Autor(es)** | Nombres y apellidos del aprendiz responsable |
+| **Requisito(s) Asociado(s)** | `RF` - Código y descripción del requisito según la ERS |
+| **Descripción** | Resumen conciso del objetivo y resultado del caso de uso. |
+| **Actor(es)** | **Principal:** actor que ejecuta la acción.<br>**Secundario(s):** sistemas o servicios de apoyo. |
+| **Precondiciones** | Estados previos necesarios (ej. administrador autenticado, registros existentes). |
+| **Flujo Normal** | 1. El actor...<br>2. El sistema...<br>3. ... |
+| **Flujo Alternativo / Excepciones** | **A1 – Nombre:**<br>4a. El sistema detecta...<br>4b. El sistema muestra...<br>4c. El caso de uso... |
+| **Postcondiciones** | Estado de la base de datos y de la interfaz tras finalizar. |
+| **Prioridad** | Alta / Media / Baja |
+| **Reglas de Negocio (RN)** | Ver sección 8. |
+| **Observaciones** | Dependencias técnicas, conexión a internet, servicios de terceros. |
 ```
 
 ---
 
-## 💡 5. Ejemplos Orientadores Disponibles
+## 💡 7. Ejemplo Orientador Resuelto
 
-En la carpeta `docs/` se encuentran dos ejemplos de referencia analizados y resueltos:
+### CU - Registrar proveedor
 
-1. **CU01 - Registrar Aprendiz:** Interacción estándar en el _Sistema de Gestión Formativa_ con relación `<<include>>` hacia _Autenticarse en el sistema_ y validaciones de datos duplicados.
-2. **CU-ADSO-001 - Autenticar e Iniciar Sesión:** Manejo de flujo seguro con servidores de identidad OAuth, generación de tokens JWT, control de intentos fallidos y bloqueo preventivo de cuentas.
-3. **CU03 - Registrar Préstamo de Equipos y Herramientas (SIGEPE):** Flujo completo con escaneo de código de barras, validación de estado disciplinario de aprendices y emisión de comprobantes digitales.
+| Campo | Detalle / Especificación |
+| :--- | :--- |
+| **Nombre del caso de uso** | Registrar proveedor |
+| **Código** | `CU - Registrar_proveedor` (MOD-02) |
+| **Versión** | 1.0 |
+| **Fecha de Creación** | 11/08/2026 |
+| **Autor(es)** | David Alejandro Laverde Martínez |
+| **Requisito(s) Asociado(s)** | `PD-RF-01` - Registrar proveedor (nombre, NIT, teléfono, correo, dirección y tipo de insumos que suministra) |
+| **Descripción** | El administrador registra un nuevo proveedor en el sistema, ingresando sus datos, definiendo el tipo de producto que suministra y guardando la información. |
+| **Actor(es)** | **Principal:** Administrador. |
+| **Precondiciones** | El administrador debe estar autenticado y tener acceso al módulo de gestión de proveedores. Debe contar con la información necesaria del proveedor. |
+| **Flujo Normal** | 1. El administrador ingresa al módulo *Gestionar Proveedores*.<br>2. Selecciona "Registrar proveedor".<br>3. El sistema solicita los datos del proveedor.<br>4. El administrador ingresa la información.<br>5. El administrador define el tipo de producto que suministra.<br>6. El sistema valida la información.<br>7. El sistema guarda el proveedor.<br>8. El sistema muestra un mensaje de confirmación. |
+| **Flujo Alternativo / Excepciones** | **A1 – Datos incompletos o inválidos:**<br>4a. El sistema detecta campos vacíos o información inválida.<br>4b. El sistema solicita completar o corregir los datos.<br>4c. El proveedor no se registra hasta que la información sea corregida. |
+| **Postcondiciones** | El proveedor queda registrado con su tipo de producto asociado y disponible para consultas y compras futuras. |
+| **Prioridad** | Alta |
+| **Reglas de Negocio (RN)** | RN-06: no se puede registrar una compra sin un proveedor previamente registrado. |
+| **Observaciones** | Relaciones del diagrama: `<<include>>` Ingresar datos → Guardar proveedor; `<<include>>` Definir tipo de producto. |
 
 ---
 
-## ⚖️ 6. Criterios de Evaluación y Buenas Prácticas
+## ⚖️ 8. Reglas del Negocio (RN)
 
-| Aspecto                  | Criterio de Aceptación (SENA)                                                                                                                   |
-| :----------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Consistencia:**        | Los nombres de los casos de uso deben iniciar con un **verbo en infinitivo** (ej. _Registrar_, _Consultar_, _Modificar_, _Eliminar_, _Emitir_). |
-| **Trazabilidad:**        | Todo caso de uso debe estar obligatoriamente vinculado al menos a un **Requisito Funcional (RF)**.                                              |
-| **Complitud de Flujos:** | El flujo normal debe describir claramente tanto la acción del actor como la respuesta reactiva del sistema.                                     |
-| **Manejo de Errores:**   | Los flujos alternativos no deben dejarse en blanco; deben contemplar fallos de validación, cortes de red o denegaciones de permiso.             |
-| **Claridad de Actores:** | No confunda a los actores con componentes internos del software (un "botón" o un "formulario" no es un actor).                                  |
+| Código | Regla |
+| :--- | :--- |
+| **RN-01** | Solo el administrador puede registrar, modificar o eliminar productos del inventario. |
+| **RN-02** | No se podrá registrar una venta si la cantidad solicitada supera el stock disponible, salvo autorización del administrador. |
+| **RN-03** | El precio de venta y el de compra solo podrán ser modificados por el administrador. |
+| **RN-04** | Cada venta registrada debe actualizar automáticamente el inventario, descontando la cantidad vendida. |
+| **RN-05** | Toda compra a un proveedor debe incrementar automáticamente el inventario con las cantidades registradas. |
+| **RN-06** | No se podrá registrar una compra si no se ha seleccionado un proveedor previamente registrado. |
+| **RN-07** | El sistema debe conservar el historial de compras y ventas para efectos de control e inventario. |
 
 ---
 
-## 👥 Equipo de Trabajo y Créditos
+## 🛡️ 9. Requisitos No Funcionales Relevantes para los Casos de Uso
 
-- **Centro:** SENA Centro Minero – Regional Boyacá (Sogamoso, Colombia)
-- **Coordinación:** Área de Teleinformática, Sistemas y Software (ADSO)
-- **Vigencia:** Año 2026
+| Categoría | Requisito clave |
+| :--- | :--- |
+| **Rendimiento** | Facturar y registrar ventas en máximo 3 s; consultas en menos de 2 s; actualización automática del inventario tras cada venta. |
+| **Seguridad** | Autenticación usuario/contraseña, acceso restringido por rol, datos cifrados y copias de seguridad automáticas (pérdida máxima de 24 h). |
+| **Disponibilidad** | 99,5 % en horario laboral; recuperación tras caída en máximo 5 minutos; operación con conexión intermitente y sincronización posterior. |
+| **Usabilidad** | Funciones frecuentes en máximo 3 clics; mensajes claros sin tecnicismos; curva de aprendizaje de una jornada laboral. |
+| **Portabilidad** | Funcionamiento en Google Chrome y Microsoft Edge; base de datos escalable. |
+
+---
+
+## ✅ 10. Criterios de Evaluación y Buenas Prácticas
+
+| Aspecto | Criterio de Aceptación (SENA) |
+| :--- | :--- |
+| **Consistencia** | Los nombres de los casos de uso inician con un **verbo en infinitivo** (*Registrar*, *Consultar*, *Modificar*, *Desactivar*, *Generar*). |
+| **Trazabilidad** | Todo caso de uso está vinculado al menos a un **Requisito Funcional (RF)** de la ERS. |
+| **Complitud de flujos** | El flujo normal describe la acción del actor y la respuesta del sistema. |
+| **Manejo de errores** | Los flujos alternativos no se dejan en blanco: contemplan datos inválidos, registros no encontrados, fallos de conexión y denegación de permisos. |
+| **Claridad de actores** | No se confunden actores con componentes internos del software. |
+| **Coherencia con el diagrama** | Cada `<<include>>` y `<<extend>>` del diagrama se refleja en el flujo normal o alternativo de la ficha. |
+
+---
+
+## 👥 11. Equipo de Trabajo y Créditos
+
+**Cliente:** Tornillería La Playa, Sogamoso (Boyacá). Dueños: Ángel Montenegro y Carolina Laverde (administradora).
+
+**Aprendices desarrolladores (SENA ADSO):**
+* David Alejandro Laverde Martínez
+* Nicol Yuliana Piragauta Gómez
+* Fabián Andrés Torres Torres
+* Wilianny Nazareth Jiménez López
+
+* **Centro:** SENA Centro Minero – Regional Boyacá (Sogamoso, Colombia)  
+* **Coordinación:** Área de Teleinformática, Sistemas y Software (ADSO)  
+* **Documento base:** Especificación de Requisitos de Software (IEEE 830) – Proyecto Tornillitos, Revisión 1  
+* **Vigencia:** Año 2026
