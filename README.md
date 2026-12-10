@@ -17,17 +17,34 @@
 
 ---
 
-## Descripción del Proyecto
+**Tornillitos** es el proyecto formativo que desarrolla el **Sistema de Gestión Comercial Tornillería La Playa (SGC-TLP)**, un sistema de información a la medida para la ferretería *Tornillería La Playa*, una empresa con varios años de trayectoria ubicada en el sector "La Playa" de Sogamoso, Boyacá, y administrada por sus dueños Ángel Montenegro y Carolina Laverde. El proyecto es desarrollado por aprendices del Tecnólogo en Análisis y Desarrollo de Software (ADSO) del SENA, Centro Minero, y se aplica a un caso real del sector productivo local.
 
+**Problema que resuelve.** La tornillería gestionaba sus compras y ventas de forma manual, sin un seguimiento y control adecuado de las operaciones. Esto generaba inconsistencias en el libro contable donde se registraban las ventas, productos de baja rotación que quedaban en el olvido y mercancía que se agotaba sin ser pedida a tiempo. Como ocurre en muchas ferreterías pequeñas y medianas que dependen de facturación manual u hojas de cálculo, estos descuadres y pérdidas de información pueden comprometer a largo plazo la estabilidad y continuidad del negocio.
 
-**Tornillitos** es el proyecto formativo que desarrolla el **Sistema de Gestión Comercial Tornillería La Playa (SGC-TLP)**, un sistema de información para la ferretería *Tornillería La Playa*, ubicada en el sector "La Playa" de Sogamoso, Boyacá, y administrada por sus dueños Ángel Montenegro y Carolina Laverde.
-=======
-Este repositorio contiene la documentación y el modelado UML del **Sistema de Gestión Comercial Tornillería La Playa (SGC-TLP)**, un sistema de información para la ferretería _Tornillería La Playa_, ubicada en el sector "La Playa" de Sogamoso, Boyacá.
+**Solución propuesta.** El SGC-TLP centraliza en una sola plataforma el **control de inventario, las ventas, las compras y los clientes**, con el fin de reducir los errores humanos, optimizar los tiempos de respuesta y ofrecer información confiable en tiempo real para la toma de decisiones. Su operación se organiza en seis áreas:
 
-
-La tornillería gestionaba manualmente sus compras y ventas, lo que generaba inconsistencias en el libro contable, productos de baja rotación olvidados y mercancía que no se pedía a tiempo. El sistema centraliza en una sola plataforma el **control de inventario, ventas, compras y clientes**, con el fin de reducir errores humanos, optimizar los tiempos de respuesta y ofrecer información confiable en tiempo real para la toma de decisiones.
+- **Usuarios, permisos y autenticación:** validación de credenciales y control de acceso según el rol de cada usuario.
+- **Catálogos y productos:** creación, clasificación y parametrización de la mercancía mediante categorías, productos y unidades de medida.
+- **Proveedores y compras:** registro de proveedores e ingreso de nueva mercancía.
+- **Control de inventario:** monitoreo del stock, actualización automática tras cada compra o venta y alertas de reabastecimiento.
+- **Ventas, facturación y métodos de pago:** selección de productos y clientes, cálculo automático de importes, procesamiento del pago y generación de comprobantes.
+- **Reportes y balances:** consolidación de la información operativa para consultar y exportar reportes de inventario y ventas.
 
 **Objetivo general:** desarrollar e implementar un sistema de información que automatice los procesos de control de inventario, gestión de ventas y administración de clientes, reduciendo errores en el manejo de la información, optimizando los procesos administrativos y mejorando la atención al cliente.
+
+**Objetivos específicos:**
+
+1. Diseñar un módulo de inventario para registrar, actualizar y consultar la disponibilidad de productos en tiempo real.
+2. Implementar un módulo de ventas que registre las transacciones y actualice automáticamente las existencias después de cada venta.
+3. Desarrollar un módulo de gestión de clientes para almacenar, consultar y actualizar su información de forma organizada.
+4. Implementar autenticación con diferentes roles de usuario para controlar el acceso a las funciones según los permisos asignados.
+5. Generar reportes de inventario, ventas y clientes que apoyen la toma de decisiones administrativas.
+6. Garantizar el almacenamiento seguro de la información mediante una base de datos con mecanismos de respaldo.
+7. Diseñar el sistema con una arquitectura modular que permita incorporar nuevas funcionalidades en futuras versiones sin afectar el sistema principal.
+
+**Beneficiarios e impacto.** Los principales beneficiarios son los dueños del negocio, que contarán con una herramienta para organizar y controlar su operación, y el SENA, al contar con un proyecto formativo aplicado al sector productivo real que demuestra el impacto de la transformación digital en los comercios locales. El sistema busca además reducir el uso de papel, disminuir el tiempo de trabajo administrativo y mejorar la competitividad del negocio.
+
+**Restricciones principales:** el sistema debe ser fácil de usar para personal sin conocimientos técnicos en informática, depende de una conexión a internet para el respaldo de la información, debe cumplir la ley de protección de datos personales y se desarrolla dentro del tiempo y los recursos del proyecto formativo del SENA.
 
 ---
 
