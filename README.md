@@ -1,17 +1,29 @@
-# 📋 Especificación y Diagramación de Casos de Uso UML
-### Sistema de Gestión Comercial Tornillería La Playa (SGC-TLP)
+# Proyecto Tornillitos Grupo 2
+
+**Integrantes:**
+- David Alejandro Laverde Martínez
+- Nicol Yuliana Piragauta Gómez
+- Fabián Andrés Torres Torres
+- Wilianny Nazareth Jiménez López
+
 **Servicio Nacional de Aprendizaje (SENA) | Regional Boyacá – Centro Minero**  
-**Programa de Formación:** Tecnólogo en Análisis y Desarrollo de Software (ADSO)  
-**Competencia:** `220501093` - Evaluar requisitos de la solución de software de acuerdo con metodologías de análisis y estándares.  
-**Resultado de Aprendizaje (RAP):** `RAP 02` - Modelar las funciones del software de acuerdo con el informe de requisitos técnicos.
+**Programa de Formación:** Tecnólogo en Análisis y Desarrollo de Software (ADSO)
 
 ---
 
-## 📌 1. Propósito del Repositorio
+## Descripción del Proyecto
 
-Este repositorio contiene la documentación y el modelado UML del **Sistema de Gestión Comercial Tornillería La Playa (SGC-TLP)**, un sistema de información para la ferretería *Tornillería La Playa*, ubicada en el sector "La Playa" de Sogamoso, Boyacá.
+**Tornillitos** es el proyecto formativo que desarrolla el **Sistema de Gestión Comercial Tornillería La Playa (SGC-TLP)**, un sistema de información para la ferretería *Tornillería La Playa*, ubicada en el sector "La Playa" de Sogamoso, Boyacá, y administrada por sus dueños Ángel Montenegro y Carolina Laverde.
 
-La tornillería gestionaba manualmente sus compras y ventas, lo que generaba inconsistencias en el libro contable, productos de baja rotación olvidados y mercancía que no se pedía a tiempo. El sistema centraliza en una sola plataforma el **control de inventario, ventas, compras y clientes**.
+La tornillería gestionaba manualmente sus compras y ventas, lo que generaba inconsistencias en el libro contable, productos de baja rotación olvidados y mercancía que no se pedía a tiempo. El sistema centraliza en una sola plataforma el **control de inventario, ventas, compras y clientes**, con el fin de reducir errores humanos, optimizar los tiempos de respuesta y ofrecer información confiable en tiempo real para la toma de decisiones.
+
+**Objetivo general:** desarrollar e implementar un sistema de información que automatice los procesos de control de inventario, gestión de ventas y administración de clientes, reduciendo errores en el manejo de la información, optimizando los procesos administrativos y mejorando la atención al cliente.
+
+---
+
+## 1. Propósito del Repositorio
+
+Este repositorio contiene la documentación y el modelado UML del proyecto.
 
 El objetivo de este repositorio es articular los **Requisitos Funcionales (RF)** definidos en la Especificación de Requisitos de Software (ERS, basada en IEEE 830) con especificaciones formales y diagramas de interacción entre actores y sistema mediante el Lenguaje Unificado de Modelado (**UML**).
 
@@ -28,7 +40,7 @@ El objetivo de este repositorio es articular los **Requisitos Funcionales (RF)**
 
 ---
 
-## 📁 2. Estructura del Repositorio
+## 2. Estructura del Repositorio
 
 ```bash
 ├── docs/
@@ -57,7 +69,7 @@ El objetivo de este repositorio es articular los **Requisitos Funcionales (RF)**
 
 ---
 
-## 👥 3. Actores del Sistema
+## 3. Actores del Sistema
 
 | Actor | Descripción | Módulos principales |
 | :--- | :--- | :--- |
@@ -72,7 +84,7 @@ El objetivo de este repositorio es articular los **Requisitos Funcionales (RF)**
 
 ---
 
-## 🧩 4. Módulos, Requisitos y Casos de Uso
+## 4. Módulos, Requisitos y Casos de Uso
 
 Cada caso de uso debe estar vinculado al menos a un RF de la ERS (trazabilidad).
 
@@ -91,7 +103,7 @@ Cada caso de uso debe estar vinculado al menos a un RF de la ERS (trazabilidad).
 
 ---
 
-## 🚀 5. Instrucciones Paso a Paso para el Equipo
+## 5. Instrucciones Paso a Paso para el Equipo
 
 ```
 [1. Identificar RF] ➔ [2. Modelar Diagrama UML] ➔ [3. Exportar Imagen/SVG] ➔ [4. Diligenciar Especificación] ➔ [5. Control de Versiones]
@@ -119,7 +131,7 @@ Cada caso de uso debe estar vinculado al menos a un RF de la ERS (trazabilidad).
 
 ---
 
-## 📝 6. Plantilla de Especificación (Estructura Estándar)
+## 6. Plantilla de Especificación (Estructura Estándar)
 
 ```markdown
 | Campo | Detalle / Especificación |
@@ -143,7 +155,7 @@ Cada caso de uso debe estar vinculado al menos a un RF de la ERS (trazabilidad).
 
 ---
 
-## 💡 7. Ejemplo Orientador Resuelto
+## 7. Ejemplo Orientador Resuelto
 
 ### CU - Registrar proveedor
 
@@ -167,7 +179,7 @@ Cada caso de uso debe estar vinculado al menos a un RF de la ERS (trazabilidad).
 
 ---
 
-## ⚖️ 8. Reglas del Negocio (RN)
+## 8. Reglas del Negocio (RN)
 
 | Código | Regla |
 | :--- | :--- |
@@ -181,7 +193,7 @@ Cada caso de uso debe estar vinculado al menos a un RF de la ERS (trazabilidad).
 
 ---
 
-## 🛡️ 9. Requisitos No Funcionales Relevantes para los Casos de Uso
+## 9. Requisitos No Funcionales Relevantes para los Casos de Uso
 
 | Categoría | Requisito clave |
 | :--- | :--- |
@@ -193,7 +205,7 @@ Cada caso de uso debe estar vinculado al menos a un RF de la ERS (trazabilidad).
 
 ---
 
-## ✅ 10. Criterios de Evaluación y Buenas Prácticas
+## 10. Criterios de Evaluación y Buenas Prácticas
 
 | Aspecto | Criterio de Aceptación (SENA) |
 | :--- | :--- |
@@ -206,7 +218,7 @@ Cada caso de uso debe estar vinculado al menos a un RF de la ERS (trazabilidad).
 
 ---
 
-## 👥 11. Equipo de Trabajo y Créditos
+## 11. Equipo de Trabajo y Créditos
 
 **Cliente:** Tornillería La Playa, Sogamoso (Boyacá). Dueños: Ángel Montenegro y Carolina Laverde (administradora).
 
