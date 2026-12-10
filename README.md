@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Proyecto Tornillitos Grupo 2
 
 **Integrantes:**
@@ -6,11 +6,11 @@
 - Nicol Yuliana Piragauta Gómez
 - Fabián Andrés Torres Torres
 - Wilianny Nazareth Jiménez López
-=======
+
 # Proyecto Tornillitos
 
 ### Sistema de Gestión Comercial Tornillería La Playa (SGC-TLP)
->>>>>>> b2a27120b2a10213cf955bd518003889989bbb15
+
 
 **Servicio Nacional de Aprendizaje (SENA) | Regional Boyacá – Centro Minero**  
 **Programa de Formación:** Tecnólogo en Análisis y Desarrollo de Software (ADSO)
@@ -19,11 +19,11 @@
 
 ## Descripción del Proyecto
 
-<<<<<<< HEAD
+
 **Tornillitos** es el proyecto formativo que desarrolla el **Sistema de Gestión Comercial Tornillería La Playa (SGC-TLP)**, un sistema de información para la ferretería *Tornillería La Playa*, ubicada en el sector "La Playa" de Sogamoso, Boyacá, y administrada por sus dueños Ángel Montenegro y Carolina Laverde.
 =======
 Este repositorio contiene la documentación y el modelado UML del **Sistema de Gestión Comercial Tornillería La Playa (SGC-TLP)**, un sistema de información para la ferretería _Tornillería La Playa_, ubicada en el sector "La Playa" de Sogamoso, Boyacá.
->>>>>>> b2a27120b2a10213cf955bd518003889989bbb15
+
 
 La tornillería gestionaba manualmente sus compras y ventas, lo que generaba inconsistencias en el libro contable, productos de baja rotación olvidados y mercancía que no se pedía a tiempo. El sistema centraliza en una sola plataforma el **control de inventario, ventas, compras y clientes**, con el fin de reducir errores humanos, optimizar los tiempos de respuesta y ofrecer información confiable en tiempo real para la toma de decisiones.
 
